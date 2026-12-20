@@ -2,7 +2,7 @@
 /**
  * Plugin Name: A&E Trophy
  * Description: Order tools for A&E Trophy: shared live order queue (claims, colors, statuses), customer proof portal, invoice email and no-login payment links.
- * Version:     5.23.1
+ * Version:     5.23.2
  * Author:      A&E Trophy
  * Requires at least: 6.4
  * Requires PHP: 7.4
@@ -74,7 +74,7 @@ final class AE_Order_Queue {
 	/** Who can see and use the board. Admins + shop managers have this. */
 	const CAP = 'edit_shop_orders';
 
-	const VERSION   = '5.23.1'; // keep in step with the Version header; open pages compare it to spot an update
+	const VERSION   = '5.23.2'; // keep in step with the Version header; open pages compare it to spot an update
 	const BOARD_VER = 'ae_oq_board_ver'; // bumped whenever an order or a setting changes
 
 	const SLUG       = 'ae-order-queue';
@@ -224,6 +224,7 @@ if ( is_readable( __DIR__ . '/lib/plugin-update-checker/plugin-update-checker.ph
 			__FILE__,
 			'ae-order-queue'
 		);
+		add_filter( 'puc_view_details_link-ae-order-queue', '__return_empty_string' ); // the plugin has its own "View details" link
 		$ae_oq_updates->setBranch( 'stable' ); // only what's on the "stable" branch is offered to the site
 		if ( defined( 'AE_OQ_GITHUB_TOKEN' ) && AE_OQ_GITHUB_TOKEN ) {
 			$ae_oq_updates->setAuthentication( AE_OQ_GITHUB_TOKEN );

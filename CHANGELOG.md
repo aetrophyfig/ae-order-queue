@@ -1,5 +1,8 @@
 # A&E Trophy — Changelog
 
+## 5.23.2 — 2026-12-20
+- Plugins page: removed the duplicate "View details" link the update checker added.
+
 ## 5.23.1 — 2026-12-20
 - Test release to confirm updates arrive from GitHub. No other changes.
 
