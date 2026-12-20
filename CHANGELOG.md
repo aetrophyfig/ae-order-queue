@@ -1,7 +1,7 @@
 # A&E Trophy — Changelog
 
 ## 5.23.0 — 2026-12-20
-- Updates from GitHub (github.com/aetrophyfig/ae-order-queue): new versions show on Dashboard > Updates like any plugin, and "Enable auto-updates" works. Uses the bundled Plugin Update Checker library (MIT) in lib/.
+- Updates from GitHub (github.com/aetrophyfig/ae-order-queue, branch "stable"): new versions show on Dashboard > Updates like any plugin, and "Enable auto-updates" works. Uses the bundled Plugin Update Checker library (MIT) in lib/.
 
 ## 5.22.6 — 2026-12-18
 - Rush fee: the slide-out mini cart shows a "Rush Fee" line with the amount under the Subtotal (the Cart page and checkout already showed it).

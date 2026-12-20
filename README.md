@@ -4,21 +4,28 @@ WordPress plugin with the order tools for aetrophy.com: live order queue, proof 
 
 ## How updates reach the site
 
-The plugin checks this repo (via the bundled [Plugin Update Checker](https://github.com/YahnisElsts/plugin-update-checker), MIT) about every 12 hours. When the newest **version tag** is higher than the installed version, it shows on **Dashboard → Updates** and the Plugins page. If "Enable auto-updates" is switched on for the plugin, WordPress installs it on its own.
+The plugin checks the **`stable`** branch of this repo (via the bundled [Plugin Update Checker](https://github.com/YahnisElsts/plugin-update-checker), MIT) about every 12 hours. When the `Version:` in `ae-order-queue.php` on `stable` is higher than the installed version, it shows on **Dashboard → Updates** and the Plugins page. If "Enable auto-updates" is switched on for the plugin, WordPress installs it on its own.
+
+`main` is for work in progress; nothing on it reaches the site until it's copied to `stable`.
 
 ## Releasing a new version
 
 1. Bump the version in **both** places in `ae-order-queue.php` (the `Version:` header and `const VERSION`).
 2. Add an entry at the top of `CHANGELOG.md`.
 3. Commit and push to `main`.
-4. Tag it and push the tag (the tag must match the version):
+4. Release it by moving `stable` up to `main`:
 
    ```
-   git tag v5.23.1
-   git push origin v5.23.1
+   git push origin main:stable
    ```
 
-Pushing to `main` alone does **not** release anything: only tags do. To see it right away, click **Check for updates** under the plugin on the Plugins page.
+   (On github.com you can do the same with a pull request from `main` into `stable`.)
+
+To see it right away, click **Check for updates** under the plugin on the Plugins page.
+
+## Rolling back
+
+Install an older zip by hand (Plugins → Add New → Upload, "Replace current with uploaded"), then point `stable` back at that version's commit so the site isn't offered the bad one again.
 
 ## Optional: GitHub token
 

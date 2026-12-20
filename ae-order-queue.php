@@ -211,7 +211,7 @@ add_action( 'plugins_loaded', array( 'AE_OQ_Chat', 'init' ) );
 add_action( 'plugins_loaded', array( 'AE_OQ_Hold', 'init' ) );
 
 /*
- * Updates come from GitHub: pushing a version tag (e.g. v5.23.1) to the repo below makes the update
+ * Updates come from GitHub: when the "stable" branch of the repo below has a higher Version, the update
  * show on Dashboard > Updates, and WordPress's "Enable auto-updates" link works for it too.
  * Optional: define( 'AE_OQ_GITHUB_TOKEN', '...' ) in wp-config.php if GitHub's rate limit for
  * anonymous checks is ever hit (shared hosting IPs can run into it).
@@ -224,6 +224,7 @@ if ( is_readable( __DIR__ . '/lib/plugin-update-checker/plugin-update-checker.ph
 			__FILE__,
 			'ae-order-queue'
 		);
+		$ae_oq_updates->setBranch( 'stable' ); // only what's on the "stable" branch is offered to the site
 		if ( defined( 'AE_OQ_GITHUB_TOKEN' ) && AE_OQ_GITHUB_TOKEN ) {
 			$ae_oq_updates->setAuthentication( AE_OQ_GITHUB_TOKEN );
 		}
