@@ -217,46 +217,34 @@ trait AE_OQ_AdminPages {
 	const PLUGIN_SLUG = 'ae-order-queue';
 
 	/**
-	 * "View details" link under the plugin's description on the Plugins page, like other plugins: it opens WordPress's own
-	 * details pop-up (Description, FAQ and Changelog tabs), filled in by plugin_details() below. WordPress only lets people
-	 * who can install plugins open that pop-up, so everyone else gets the plain Changelog page instead.
+	 * Staff who can't install plugins don't get the update checker's "View details" link, so they get a plain
+	 * Changelog link instead. (People who can install plugins use "View details", added by the update checker.)
 	 */
 	public static function plugin_row_links( $links, $file ) {
-		if ( plugin_basename( AE_OQ_FILE ) !== $file ) {
-			return $links;
-		}
-		if ( current_user_can( 'install_plugins' ) ) {
-			$url     = self_admin_url( 'plugin-install.php?tab=plugin-information&plugin=' . self::PLUGIN_SLUG . '&TB_iframe=true&width=772&height=800' );
-			$links[] = '<a href="' . esc_url( $url ) . '" class="thickbox open-plugin-details-modal" aria-label="More information about A&amp;E Trophy" data-title="A&amp;E Trophy">View details</a>';
-		} elseif ( current_user_can( self::CAP ) ) {
+		if ( plugin_basename( AE_OQ_FILE ) === $file && ! current_user_can( 'install_plugins' ) && current_user_can( self::CAP ) ) {
 			$links[] = '<a href="' . esc_url( admin_url( 'admin.php?page=ae-order-queue-changelog' ) ) . '">Changelog</a>';
 		}
 		return $links;
 	}
 
-	/** Answers WordPress's "plugin information" request for this plugin, so it never looks it up on WordPress.org. */
-	public static function plugin_details( $result, $action, $args ) {
-		if ( 'plugin_information' !== $action || ! is_object( $args ) || empty( $args->slug ) || self::PLUGIN_SLUG !== $args->slug ) {
-			return $result;
+	/** Fills in the update checker's "View details" pop-up: name, author, description and FAQ (it adds the changelog itself). */
+	public static function update_info( $info ) {
+		if ( ! is_object( $info ) ) {
+			return $info;
 		}
-		$data = get_file_data( AE_OQ_FILE, array( 'v' => 'Version', 'd' => 'Description' ) );
-		$file = plugin_dir_path( AE_OQ_FILE ) . 'CHANGELOG.md';
-		return (object) array(
-			'name'          => 'A&E Trophy',
-			'slug'          => self::PLUGIN_SLUG,
-			'version'       => $data['v'],
-			'author'        => 'A&amp;E Trophy',
-			'homepage'      => home_url( '/' ),
-			'requires'      => '6.0',
-			'tested'        => get_bloginfo( 'version' ),
-			'requires_php'  => '7.4',
-			'last_updated'  => is_readable( $file ) ? gmdate( 'Y-m-d g:ia \G\M\T', (int) filemtime( $file ) ) : '',
-			'sections'      => array(
+		$data           = get_file_data( AE_OQ_FILE, array( 'd' => 'Description' ) );
+		$info->name     = 'A&E Trophy';
+		$info->author   = 'A&amp;E Trophy';
+		$info->homepage = 'https://github.com/aetrophyfig/ae-order-queue';
+		$sections       = is_array( $info->sections ?? null ) ? $info->sections : array();
+		$info->sections = array_merge(
+			array(
 				'description' => self::details_description( $data['d'] ),
 				'faq'         => self::details_faq(),
-				'changelog'   => self::details_changelog( $file ),
 			),
+			$sections
 		);
+		return $info;
 	}
 
 	private static function details_description( $short ) {
@@ -303,25 +291,6 @@ trait AE_OQ_AdminPages {
 	}
 
 	/** CHANGELOG.md as HTML for the Changelog tab (newest first, as the file is written). */
-	private static function details_changelog( $file ) {
-		$md = is_readable( $file ) ? (string) file_get_contents( $file ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions
-		if ( '' === $md ) {
-			return '<p>No changelog found.</p>';
-		}
-		$h    = '';
-		$open = false;
-		foreach ( preg_split( '/\r?\n/', $md ) as $line ) {
-			$line = rtrim( $line );
-			if ( 0 === strpos( $line, '## ' ) ) {
-				$h   .= ( $open ? '</ul>' : '' ) . '<h4>' . esc_html( substr( $line, 3 ) ) . '</h4><ul>';
-				$open = true;
-			} elseif ( 0 === strpos( $line, '- ' ) && $open ) {
-				$h .= '<li>' . esc_html( substr( $line, 2 ) ) . '</li>';
-			}
-		}
-		return $h . ( $open ? '</ul>' : '' );
-	}
-
 	/** Renders CHANGELOG.md (## headings + "- " bullets). */
 	public static function changelog_page() {
 		if ( ! current_user_can( self::CAP ) ) {

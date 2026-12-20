@@ -2,7 +2,7 @@
 /**
  * Plugin Name: A&E Trophy
  * Description: Order tools for A&E Trophy: shared live order queue (claims, colors, statuses), customer proof portal, invoice email and no-login payment links.
- * Version:     5.23.2
+ * Version:     5.23.3
  * Author:      A&E Trophy
  * Requires at least: 6.4
  * Requires PHP: 7.4
@@ -74,7 +74,7 @@ final class AE_Order_Queue {
 	/** Who can see and use the board. Admins + shop managers have this. */
 	const CAP = 'edit_shop_orders';
 
-	const VERSION   = '5.23.2'; // keep in step with the Version header; open pages compare it to spot an update
+	const VERSION   = '5.23.3'; // keep in step with the Version header; open pages compare it to spot an update
 	const BOARD_VER = 'ae_oq_board_ver'; // bumped whenever an order or a setting changes
 
 	const SLUG       = 'ae-order-queue';
@@ -129,7 +129,6 @@ final class AE_Order_Queue {
 		add_action( 'wp_ajax_ae_oq_proof', array( __CLASS__, 'ajax_proof' ) );
 		add_action( 'add_meta_boxes', array( __CLASS__, 'add_email_box' ), 30 );
 		add_filter( 'plugin_row_meta', array( __CLASS__, 'plugin_row_links' ), 10, 2 );
-		add_filter( 'plugins_api', array( __CLASS__, 'plugin_details' ), 20, 3 );
 		add_action( 'wc_pip_print', array( __CLASS__, 'log_invoice_print' ), 10, 3 );
 		add_filter( 'woocommerce_email_classes', array( __CLASS__, 'restyle_pip_invoice_email' ), 20 );
 		add_filter( 'user_has_cap', array( __CLASS__, 'guest_pay_with_key' ), 20, 3 );
@@ -224,7 +223,8 @@ if ( is_readable( __DIR__ . '/lib/plugin-update-checker/plugin-update-checker.ph
 			__FILE__,
 			'ae-order-queue'
 		);
-		add_filter( 'puc_view_details_link-ae-order-queue', '__return_empty_string' ); // the plugin has its own "View details" link
+		// Its "View details" pop-up shows the version waiting on GitHub (changelog from CHANGELOG.md there); add our description and FAQ.
+		$ae_oq_updates->addResultFilter( array( 'AE_Order_Queue', 'update_info' ) );
 		$ae_oq_updates->setBranch( 'stable' ); // only what's on the "stable" branch is offered to the site
 		if ( defined( 'AE_OQ_GITHUB_TOKEN' ) && AE_OQ_GITHUB_TOKEN ) {
 			$ae_oq_updates->setAuthentication( AE_OQ_GITHUB_TOKEN );

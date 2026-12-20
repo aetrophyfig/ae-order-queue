@@ -1,5 +1,8 @@
 # A&E Trophy — Changelog
 
+## 5.23.3 — 2026-12-20
+- Plugins page: one "View details" link, now the update checker's. Its pop-up shows the version waiting on GitHub, so you can read what changed before updating; it keeps the plugin's description and FAQ. Staff who can't install plugins still get the Changelog link.
+
 ## 5.23.2 — 2026-12-20
 - Plugins page: removed the duplicate "View details" link the update checker added.
 
