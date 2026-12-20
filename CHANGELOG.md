@@ -1,5 +1,8 @@
 # A&E Trophy — Changelog
 
+## 5.23.1 — 2026-12-20
+- Test release to confirm updates arrive from GitHub. No other changes.
+
 ## 5.23.0 — 2026-12-20
 - Updates from GitHub (github.com/aetrophyfig/ae-order-queue, branch "stable"): new versions show on Dashboard > Updates like any plugin, and "Enable auto-updates" works. Uses the bundled Plugin Update Checker library (MIT) in lib/.
 
