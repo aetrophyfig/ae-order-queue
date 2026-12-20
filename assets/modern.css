@@ -1,0 +1,164 @@
+@charset "UTF-8";
+/* A&E Trophy: the modern look (5.15.0), loaded after board.css on every A&E Trophy admin page.
+ * Looks only: softer cards, rounded corners, lighter borders and cleaner table headers. Nothing moves:
+ * every column, button and window stays where it was. Delete this file (and its enqueue) to go back to the old look. */
+
+/* ---------- Shared bits: buttons, inputs, toast ---------- */
+.ae-oq .button,.ae-oq-proofs .button,.ae-oq-log .button,.ae-oq-settings .button,.ae-rq .button,.ae-inv .button,
+.ae-oq-pv .button,.ae-oq-modal-box .button,.ae-oq-notes .button,.ae-oq-duepop .button{border-radius:8px}
+.ae-oq .page-title-action,.ae-oq-proofs .page-title-action,.ae-oq-log .page-title-action,.ae-rq .page-title-action,.ae-inv .page-title-action{border-radius:8px;padding:5px 12px;font-weight:500}
+.ae-oq input[type=search],.ae-oq input[type=text],.ae-oq select,.ae-oq textarea,
+.ae-oq-log input[type=text],.ae-oq-log select,.ae-oq-settings input[type=text],.ae-oq-settings input[type=email],.ae-oq-settings input[type=url],.ae-oq-settings input[type=number],.ae-oq-settings select,.ae-oq-settings textarea,
+.ae-rq input[type=text],.ae-rq select,.ae-rq textarea,.ae-inv input[type=text],.ae-inv select,
+.ae-oq-pv input[type=text],.ae-oq-pv textarea,.ae-oq-modal-box input,.ae-oq-notes textarea,.ae-oq-duepop input{border-color:#d0d3d9;border-radius:8px}
+.ae-oq-toast{border-radius:10px;padding:11px 18px;box-shadow:0 10px 30px rgba(17,24,39,.25)}
+
+/* ---------- Orders board: header ---------- */
+@media (min-width: 783px) {
+	/* "Go to WooCommerce Orders", "Create Order" and "Refresh" are exactly as tall as the Production / Admin switch (34px). */
+	.ae-oq-header .page-title-action{display:inline-flex;align-items:center;gap:4px;box-sizing:border-box;height:34px;min-height:0;padding:0 12px;line-height:1;top:0;margin-top:0;margin-bottom:0}
+	.ae-oq-header .page-title-action .dashicons{margin:0}
+	.ae-oq-mode{box-sizing:border-box;height:34px}
+	.ae-oq-mode button{padding-top:0;padding-bottom:0;line-height:28px;height:28px}
+}
+.ae-oq-mode{border:0;border-radius:10px;padding:3px;background:#e4e5ea;gap:2px}
+.ae-oq-mode button{border-radius:8px;background:transparent;color:#4b5563;font-weight:500}
+.ae-oq-mode button+button{border-left:0}
+.ae-oq-mode button.is-on{background:#fff;color:#111827;font-weight:600;box-shadow:0 1px 3px rgba(17,24,39,.12)}
+.ae-oq-chip{border-color:#dcdfe4;padding-top:6px;padding-bottom:6px;box-shadow:none}
+.ae-oq-chip:hover{border-color:#9ca3af;background:#f9fafb;color:#111827}
+.ae-oq-chip.current{background:#1f2937;border-color:#1f2937;box-shadow:0 1px 3px rgba(17,24,39,.25)}
+.ae-oq-chip.is-trash.current{background:#b32d2e;border-color:#b32d2e}
+.ae-oq-search{height:38px;border-radius:10px !important;border-color:#d0d3d9 !important;padding-left:12px !important}
+.ae-oq-search:focus{border-color:#504c6a !important;box-shadow:0 0 0 3px rgba(80,76,106,.15) !important}
+.ae-oq-person{border-radius:999px}
+.ae-oq-person.is-active{border-color:#1f2937;background:#f3f4f6}
+.ae-oq-tdk-btn{border-color:#dcdfe4;font-weight:500}
+
+/* ---------- Tables: one rounded card, quiet header, no zebra stripes ---------- */
+.ae-oq-table,.ae-oq-pftable,.ae-oq-log-table,.ae-oq-proofs .widefat,.ae-oq-log .widefat,.ae-rq-hist,.ae-oq-colgrid{border:1px solid #e3e5e9;border-radius:14px;clip-path:inset(0 round 14px);box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.ae-oq-table thead th,.ae-oq-pftable thead th,.ae-oq-log-table thead th,.ae-oq-proofs .widefat thead th,.ae-oq-log .widefat thead th,.ae-rq-hist thead th{
+	background:#f9fafb;border-bottom:1px solid #eceef1;color:#6b7280;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;line-height:1.3;padding-top:7px;padding-bottom:7px}
+.ae-oq-table tfoot th,.ae-oq-table tfoot td{background:#f9fafb;color:#6b7280}
+.ae-oq-table.striped>tbody>:nth-child(odd),.ae-oq-pftable.striped>tbody>:nth-child(odd),.ae-oq-log-table.striped>tbody>:nth-child(odd),
+.ae-oq-proofs .widefat.striped>tbody>:nth-child(odd),.ae-oq-log .widefat.striped>tbody>:nth-child(odd),.ae-rq-hist.striped>tbody>:nth-child(odd){background-color:transparent}
+.ae-oq-table>tbody>tr>td,.ae-oq-pftable>tbody>tr>td,.ae-oq-log-table>tbody>tr>td,.ae-oq-proofs .widefat>tbody>tr>td,.ae-rq-hist>tbody>tr>td{border-bottom:1px solid #f1f2f4}
+.ae-oq-table>tbody>tr:last-child>td,.ae-oq-pftable>tbody>tr:last-child>td,.ae-oq-log-table>tbody>tr:last-child>td,.ae-rq-hist>tbody>tr:last-child>td{border-bottom:0}
+@media (min-width: 783px) {
+	.ae-oq-table>tbody>tr>td{padding-top:10px;padding-bottom:10px}
+	.ae-oq-table tr.ae-oq-row:hover > td{background-color:rgba(80,76,106,.05)}
+	.ae-oq-table tr.ae-oq-row:hover > td{box-shadow:none}
+	.ae-oq.mode-production .ae-oq-table tr.is-claimed:hover > td.col-claim,
+	.ae-oq.mode-admin .ae-oq-table tr.is-claimed:hover > td.ae-oq-cb{box-shadow:inset 6px 0 0 var(--ae-c)}
+	.ae-oq-sortable:hover{color:#111827}
+	.ae-oq-sortable.is-sorted,.ae-oq-sortable.is-sorted .ae-oq-sortind{color:#111827}
+}
+
+/* ---------- Board cells: badges and small buttons ---------- */
+.ae-oq-status{border-radius:999px;padding:4px 11px;line-height:1.4}
+.ae-oq-badge{border-radius:999px}
+.ae-oq-ini{border-radius:999px;min-width:24px;padding:2px 7px}
+.ae-oq-webtag{border-radius:999px;padding:2px 8px;background:#e5e7eb;color:#4b5563}
+.ae-oq-net30{border-radius:999px;padding:1px 8px}
+.ae-oq-notesbtn,.ae-oq-proofbtn{border-radius:8px;border-color:#dcdfe4;color:#4b5563}
+.ae-oq-notesbtn:hover{border-color:#504c6a;color:#504c6a;background:#f7f6fa}
+.ae-oq-edit .ae-oq-editbtn{border-radius:8px}
+.ae-oq-proofbtn.is-sent.on,.ae-oq-proofbtn.is-approved.on{border-color:transparent}
+.ae-oq-duebtn{border-radius:8px}
+.ae-oq-table tr.ae-oq-weekline span{border-radius:999px;padding:1px 10px}
+.ae-oq-expired{border-radius:12px;border-left-width:1px}
+
+/* ---------- Small windows: status list, Log / Info, due date, creator ---------- */
+.ae-oq-pop,.ae-oq-notes,.ae-oq-duepop{border:1px solid #e3e5e9;border-radius:12px;box-shadow:0 14px 36px rgba(16,24,40,.16)}
+.ae-oq-pop{background:#fff;padding:12px}
+.ae-oq-pop h4,.ae-oq-notes h4,.ae-oq-duepop h4{color:#6b7280;font-size:11px;letter-spacing:.05em}
+.ae-oq-pop button{border-color:#e3e5e9;border-radius:8px;padding:7px 11px}
+.ae-oq-pop button:hover{background:#f9fafb;border-color:#9ca3af}
+.ae-oq-pop .ae-oq-pop-empty{color:#6b7280}
+.ae-oq-note-body{background:#f3f4f6;border-radius:10px;padding:9px 11px}
+.ae-oq-note-provided{background:#f1eefb;border-left:0}
+.ae-oq-notes-x,.ae-oq-pv-close{background:#f3f4f6}
+
+/* ---------- Confirm windows ---------- */
+.ae-oq-modal{background:rgba(17,24,39,.45)}
+.ae-oq-modal-box{border-radius:16px;box-shadow:0 24px 60px rgba(17,24,39,.28)}
+.ae-oq-dlg h4,.ae-oq-fixmail h4{color:#1d2327;letter-spacing:0;text-transform:none;font-size:16px;font-weight:600}
+.ae-oq-fm-current{border-radius:8px;background:#f3f4f6}
+
+/* ---------- Order preview ---------- */
+#ae-oq-preview.ae-oq-modal,#ae-oq-mailview.ae-oq-modal{background:rgba(17,24,39,.4)}
+.ae-oq-pv{border:0;border-radius:16px;box-shadow:0 24px 60px rgba(17,24,39,.25)}
+.ae-oq-pv-head{padding:14px 16px 14px 20px;border-bottom-color:#eceef1}
+.ae-oq-pv-head h2{font-size:17px}
+.ae-oq-pv-kicker{color:#6b7280;letter-spacing:.05em}
+.ae-oq-pv-status{border-radius:999px;padding:4px 12px}
+.ae-oq-pv-body{padding:6px 20px 16px}
+.ae-oq-pv-body h3{color:#6b7280;letter-spacing:.05em}
+.ae-oq-pv-cols>div{background:#f8f9fb;border:1px solid #eef0f3;border-radius:12px;padding:4px 14px 12px}
+.ae-oq-pv-items>thead th{color:#6b7280;letter-spacing:.05em;border-bottom-color:#eceef1}
+.ae-oq-pv-items>tbody>tr>td,.ae-oq-pv-items>tfoot td{border-bottom-color:#f1f2f4}
+.ae-oq-pv-fixmail,.ae-oq-pv-fixphone{border-radius:999px;border-color:#d0d3d9}
+.ae-oq-pv-foot{padding:12px 20px;border-top-color:#eceef1;background:#fafafb}
+.ae-oq-pv-pop{background:#fff}
+
+/* ---------- Customer proof box (in the preview) ---------- */
+.ae-oq-pf{background:#fff;border-color:#e3e5e9;border-radius:14px;padding:14px 16px}
+.ae-oq-pf-state,.ae-oq-pf-done{border-radius:10px}
+.ae-oq-pf-notes li{border-radius:10px;border-color:#eef0f3;background:#f9fafb}
+.ae-oq-pf-notes li.is-customer{background:#f1eefb;border-color:#e6e1f6}
+.ae-oq-pf-flist li{border-radius:8px;border-color:#e3e5e9}
+.ae-oq-pf-msg,.ae-oq-pf-to,.ae-oq-pf-url{border-radius:8px !important;border-color:#d0d3d9 !important}
+/* The three send choices look like one switch (same radio buttons underneath, same place). */
+.ae-oq-pf-modes{position:relative;display:inline-flex;flex-wrap:wrap;align-self:flex-start;gap:2px;padding:3px;background:#eef0f3;border-radius:10px;font-weight:500}
+.ae-oq-pf-modes label{position:relative;z-index:1;padding:5px 11px;border-radius:8px;color:#4b5563;transition:color .2s}
+.ae-oq-pf-modes label:has(input:checked){background:#fff;color:#111827;font-weight:600;box-shadow:0 1px 2px rgba(17,24,39,.12)}
+/* The hidden radio stays inside its own label: otherwise clicking a choice focuses a radio that sits outside the
+   scrolling part of the preview, and the browser shifts the whole window to show it. */
+.ae-oq-pf-modes input{position:absolute;left:0;top:0;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.ae-oq-pf-modes label:has(input:focus-visible){outline:2px solid #504c6a;outline-offset:1px}
+
+/* ---------- Email viewer (History) ---------- */
+.ae-oq-mailtabs button,.ae-oq-mailviews button{border-color:#d0d3d9}
+.ae-oq-mail-frame,.ae-oq-mail-text{border-color:#e3e5e9;border-radius:10px}
+.ae-oq-mailnote{border-radius:10px;border-left:0}
+.ae-oq-pill{border-radius:999px}
+
+/* ---------- Proofs, History, Settings, Item Request, Inventory ---------- */
+.ae-oq-pfst{padding:3px 10px}
+.ae-oq-settings .form-table{background:#fff;border:1px solid #e3e5e9;border-radius:14px;clip-path:inset(0 round 14px)}
+.ae-oq-settings .form-table th{padding-left:18px}
+.ae-oq-settings .nav-tab,.ae-oq-proofs .nav-tab{border-radius:8px 8px 0 0}
+
+/* ---------- Phones ---------- */
+@media (max-width: 782px) {
+	.ae-oq-table{clip-path:none}
+	.ae-oq-table tr.ae-oq-row{border-radius:12px;border-color:#e3e5e9;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+	.ae-oq-mode button{padding:10px}
+}
+
+.ae-oq-chip-tx{margin-left:10px;padding-right:11px}
+.ae-oq-chip-tx.current{background:#1f2937;border-color:#1f2937;color:#fff}
+.ae-oq-pv-pophead{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.ae-oq-pv-ship{padding:1px 7px;border-radius:999px;background:#f1f2f4;color:#4b5563;font-size:10px;font-weight:600;letter-spacing:.02em;text-transform:none;white-space:nowrap}
+.ae-oq-perpage{display:inline-flex;align-items:center;gap:6px;color:#50575e;font-size:13px}
+.ae-oq-perpage input{width:64px;text-align:center}
+.ae-oq-pf-modes:has(.ae-oq-pf-pill) label:has(input:checked){background:transparent;box-shadow:none}
+.ae-oq-pf-pill{position:absolute;left:0;top:0;z-index:0;opacity:0;border-radius:8px;background:#fff;box-shadow:0 1px 2px rgba(17,24,39,.12);pointer-events:none}
+.ae-oq-pf-pill.is-anim{transition:transform .25s cubic-bezier(.3,.7,.3,1),width .25s cubic-bezier(.3,.7,.3,1),height .25s}
+@media (prefers-reduced-motion:reduce){.ae-oq-pf-pill.is-anim{transition:none}}
+/* Status menu slides down out of the status button */
+.ae-oq-statuspop{transform-origin:top left;animation:aeOqDrop .22s cubic-bezier(.2,.8,.3,1)}
+@keyframes aeOqDrop{from{opacity:0;transform:translateY(-8px);clip-path:inset(0 0 100% 0 round 6px)}to{opacity:1;transform:none;clip-path:inset(0 0 0 0 round 6px)}}
+/* Undo (status change emails wait 30 s) */
+.ae-oq-undo{position:fixed;right:20px;bottom:20px;z-index:100002;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
+.ae-oq-undo-item{position:relative;display:flex;align-items:center;gap:14px;min-width:280px;padding:12px 14px 14px;background:#1d2327;color:#fff;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.3);overflow:hidden;pointer-events:auto;animation:aeOqUndoIn .25s cubic-bezier(.2,.8,.3,1)}
+.ae-oq-undo-item.is-leaving{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}
+.ae-oq-undo-text{display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.35}
+.ae-oq-undo-text span{color:#c3c4c7;font-size:12px}
+.ae-oq-undo-btn{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border:0;border-radius:8px;background:#d63638;color:#fff;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.ae-oq-undo-btn:hover{background:#b32d2e}
+.ae-oq-undo-btn:disabled{opacity:.8;cursor:default}
+.ae-oq-undo-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#d63638;transform-origin:left;animation:aeOqUndoBar linear forwards}
+@keyframes aeOqUndoBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes aeOqUndoIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ae-oq-statuspop,.ae-oq-undo-item{animation:none}}
