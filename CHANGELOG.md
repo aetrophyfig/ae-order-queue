@@ -1,5 +1,8 @@
 # A&E Trophy — Changelog
 
+## 5.24.0 — 2026-12-28
+- Rush fee: the customer notice, the rush date notice and the popup message can have links, written [More info](https://www.aetrophy.com/faq/#rush-orders). They open in a new tab, so the customer's order form stays put.
+
 ## 5.23.3 — 2026-12-20
 - Plugins page: one "View details" link, now the update checker's. Its pop-up shows the version waiting on GitHub, so you can read what changed before updating; it keeps the plugin's description and FAQ. Staff who can't install plugins still get the Changelog link.
 

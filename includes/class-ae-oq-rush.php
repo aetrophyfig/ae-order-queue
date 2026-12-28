@@ -95,11 +95,11 @@ final class AE_OQ_Rush {
 		$label        = trim( sanitize_text_field( $r['label'] ?? '' ) );
 		$o['label']   = '' !== $label ? $label : 'Rush Fee';
 		$o['taxable'] = empty( $r['taxable'] ) ? 0 : 1;
-		$o['notice']  = trim( sanitize_textarea_field( $r['notice'] ?? '' ) );
+		$o['notice']  = trim( sanitize_textarea_field( self::html_links( $r['notice'] ?? '' ) ) );
 		$o['skip_text']  = trim( sanitize_text_field( $r['skip_text'] ?? '' ) );
 		$o['skip_forms'] = array_values( array_filter( array_map( 'absint', (array) ( $r['skip_forms'] ?? array() ) ) ) );
 		foreach ( array( 'live_text', 'pop_title', 'pop_text', 'pop_keep', 'pop_back' ) as $k ) {
-			$v       = trim( in_array( $k, array( 'pop_text', 'live_text' ), true ) ? sanitize_textarea_field( $r[ $k ] ?? '' ) : sanitize_text_field( $r[ $k ] ?? '' ) );
+			$v       = trim( in_array( $k, array( 'pop_text', 'live_text' ), true ) ? sanitize_textarea_field( self::html_links( $r[ $k ] ?? '' ) ) : sanitize_text_field( $r[ $k ] ?? '' ) );
 			$o[ $k ] = '' !== $v ? $v : self::defaults()[ $k ];
 		}
 		$closed       = array();
@@ -180,15 +180,15 @@ final class AE_OQ_Rush {
 				<p class="description">What customers see on the cart, checkout, emails and invoices.</p></td></tr>
 			<tr><th scope="row">Tax</th><td><label><input type="checkbox" name="rush[taxable]" value="1" <?php checked( $o['taxable'] ); ?>> Charge sales tax on the rush fee</label></td></tr>
 			<tr><th scope="row"><label for="ae-rush-notice">Customer notice</label></th><td><textarea id="ae-rush-notice" name="rush[notice]" rows="3" class="large-text"><?php echo esc_textarea( $o['notice'] ); ?></textarea>
-				<p class="description">Shown under the &ldquo;DELIVERY BY?&rdquo; date picker on product pages. <code>{days}</code> and <code>{percent}</code> are filled in. Leave empty to show nothing. When a customer picks a rush date, a line under it also says the fee will be added. Your site cache may keep showing the old text for a while after you change it.</p></td></tr>
+				<p class="description">Shown under the &ldquo;DELIVERY BY?&rdquo; date picker on product pages. <code>{days}</code> and <code>{percent}</code> are filled in. Leave empty to show nothing. To add a link: <code>[More info](https://www.aetrophy.com/faq/)</code>. When a customer picks a rush date, a line under it also says the fee will be added. Your site cache may keep showing the old text for a while after you change it.</p></td></tr>
 			<tr><th scope="row"><label for="ae-rush-live">Rush date notice</label></th><td><textarea id="ae-rush-live" name="rush[live_text]" rows="2" class="large-text"><?php echo esc_textarea( $o['live_text'] ); ?></textarea>
-				<p class="description">Replaces the customer notice above once a rush date is picked (shown in red). <code>{date}</code>, <code>{days}</code>, <code>{percent}</code> and <code>{fee}</code> are filled in. Leave empty to go back to the original text.</p></td></tr>
+				<p class="description">Replaces the customer notice above once a rush date is picked (shown in red). <code>{date}</code>, <code>{days}</code>, <code>{percent}</code> and <code>{fee}</code> are filled in. To add a link: <code>[More info](https://www.aetrophy.com/faq/)</code>. Leave empty to go back to the original text.</p></td></tr>
 			<tr><th scope="row"><label for="ae-rush-ptitle">Rush date popup</label></th><td>
 				<p><label for="ae-rush-ptitle">Title</label><br><input type="text" id="ae-rush-ptitle" name="rush[pop_title]" value="<?php echo esc_attr( $o['pop_title'] ); ?>" class="large-text"></p>
 				<p><label for="ae-rush-ptext">Message</label><br><textarea id="ae-rush-ptext" name="rush[pop_text]" rows="3" class="large-text"><?php echo esc_textarea( $o['pop_text'] ); ?></textarea></p>
 				<p><label for="ae-rush-pkeep">Keep button</label><br><input type="text" id="ae-rush-pkeep" name="rush[pop_keep]" value="<?php echo esc_attr( $o['pop_keep'] ); ?>" class="regular-text"></p>
 				<p><label for="ae-rush-pback">Change button</label><br><input type="text" id="ae-rush-pback" name="rush[pop_back]" value="<?php echo esc_attr( $o['pop_back'] ); ?>" class="regular-text"></p>
-				<p class="description">The window customers see when they pick a rush date. <code>{date}</code> (e.g. Tuesday, December 22), <code>{days}</code>, <code>{percent}</code> and <code>{fee}</code> (the fee name) are filled in. Leave a box empty to go back to the original text.</p></td></tr>
+				<p class="description">The window customers see when they pick a rush date. <code>{date}</code> (e.g. Tuesday, December 22), <code>{days}</code>, <code>{percent}</code> and <code>{fee}</code> (the fee name) are filled in. To add a link in the message: <code>[More info](https://www.aetrophy.com/faq/)</code>. Leave a box empty to go back to the original text.</p></td></tr>
 		</tbody></table>
 		<?php
 		return ob_get_clean();
@@ -394,6 +394,20 @@ final class AE_OQ_Rush {
 	 * Product page notice
 	 * ------------------------------------------------------------------ */
 
+	/** Links in the customer texts are written [words](address). Someone may paste an HTML link instead: turn it into that before tags are stripped. */
+	private static function html_links( $text ) {
+		return preg_replace( '/<a\s[^>]*?href\s*=\s*(["\'])(.*?)\1[^>]*>(.*?)<\/a>/is', '[$3]($2)', (string) $text );
+	}
+
+	/** Safe HTML for a customer text, with [words](address) as a link that opens in a new tab. The page script's setText() does the same. */
+	private static function link_html( $text ) {
+		return preg_replace(
+			'~\[([^\]]+)\]\((https?://[^\s)]+|/[^\s)]*)\)~i',
+			'<a href="$2" target="_blank" rel="noopener">$1</a>',
+			esc_html( $text )
+		);
+	}
+
 	public static function field_notice( $content, $field ) {
 		if ( is_admin() || 'date' !== $field->type || false === stripos( (string) $field->label, 'deliver' ) ) {
 			return $content;
@@ -406,7 +420,7 @@ final class AE_OQ_Rush {
 		$text = strtr( (string) $o['notice'], array( '{days}' => (int) $o['days'], '{percent}' => wc_format_decimal( $o['pct'], '', true ) ) );
 		return $content
 			. '<div class="ae-rush-note" data-form="' . (int) $field->formId . '" data-field="' . (int) $field->id . '">'
-			. ( '' !== $text ? '<p class="ae-rush-text">' . esc_html( $text ) . '</p>' : '' )
+			. ( '' !== $text ? '<p class="ae-rush-text">' . self::link_html( $text ) . '</p>' : '' )
 			. '<p class="ae-rush-live" hidden></p></div>';
 	}
 
@@ -436,7 +450,7 @@ final class AE_OQ_Rush {
 		.ae-rush-modal{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.5)}
 		.ae-rush-box{position:relative;width:440px;max-width:100%;padding:22px 22px 18px;background:#fff;border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.3);text-align:left;font-size:15px;line-height:1.5;color:#333;animation:aeRushIn .2s ease-out}
 		.ae-rush-box h3{margin:0 0 8px;padding-right:30px;font-size:19px;line-height:1.3;color:#1d2327}
-		.ae-rush-box p{margin:0 0 18px}
+		.ae-rush-box p{margin:0 0 18px}.ae-rush-box p a,.ae-rush-note a{color:inherit;text-decoration:underline}
 		.ae-rush-modal .ae-rush-x{position:absolute;top:12px;right:12px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:32px;height:32px;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:#f1f1f1;color:#555;line-height:1;box-shadow:none;cursor:pointer;transition:background .15s,color .15s}
 		.ae-rush-modal .ae-rush-x:hover{background:#b32d2e;color:#fff}
 		.ae-rush-modal .ae-rush-x svg{display:block}
@@ -467,13 +481,23 @@ final class AE_OQ_Rush {
 				if (!live || !el || !info) return;
 				var d = ymd(el.value), base = n.querySelector('.ae-rush-text');
 				if (info.on && d && d <= info.cutoff) {
-					live.textContent = fillText(info.live || 'This is a rush date: a {percent}% rush fee will be added for this item.', d); live.hidden = false;
+					setText(live, fillText(info.live || 'This is a rush date: a {percent}% rush fee will be added for this item.', d)); live.hidden = false;
 					if (base) base.hidden = true; // the rush notice takes the general notice's place
 					if (picked && el.dataset.aeRushAsked !== d) { el.dataset.aeRushAsked = d; ask(el, d); } // ask once per date picked
 				} else { live.hidden = true; if (base) base.hidden = false; }
 			}
 			function niceDate(d) { return new Date(d + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }); }
 			function fillText(t, d) { return String(t || '').replace(/\{date\}/g, niceDate(d)).replace(/\{days\}/g, info.days).replace(/\{percent\}/g, info.pct).replace(/\{fee\}/g, info.label); }
+			function setText(el, t) { // plain text, with [words](address) as a link in a new tab (so the order form isn't lost)
+				var re = /\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[^\s)]*)\)/gi, at = 0, m;
+				el.textContent = '';
+				while ((m = re.exec(t))) {
+					el.appendChild(document.createTextNode(t.slice(at, m.index)));
+					var a = document.createElement('a'); a.href = m[2]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = m[1];
+					el.appendChild(a); at = re.lastIndex;
+				}
+				el.appendChild(document.createTextNode(t.slice(at)));
+			}
 			/* A rush date was just picked: say so in a window, with "Keep this date" or "Change date". */
 			function ask(el, d) {
 				if (document.querySelector('.ae-rush-modal')) return;
@@ -486,7 +510,7 @@ final class AE_OQ_Rush {
 					+ '<h3 id="ae-rush-t"></h3><p></p>'
 					+ '<div class="ae-rush-btns"><button type="button" class="ae-rush-back"></button><button type="button" class="ae-rush-ok"></button></div></div>';
 				ov.querySelector('h3').textContent = fill(pop.title || 'Rush date selected');
-				ov.querySelector('p').textContent = fill(pop.text || '{date} is within {days} business days, so a {percent}% rush fee will be added for this item. Pick a later date to avoid it.');
+				setText(ov.querySelector('p'), fill(pop.text || '{date} is within {days} business days, so a {percent}% rush fee will be added for this item. Pick a later date to avoid it.'));
 				ov.querySelector('.ae-rush-ok').textContent = fill(pop.keep || 'Keep date and add {percent}% fee');
 				ov.querySelector('.ae-rush-back').textContent = fill(pop.back || 'Change date');
 				document.body.appendChild(ov);
